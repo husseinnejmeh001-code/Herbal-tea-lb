@@ -1,4 +1,4 @@
-import { PRODUCTS } from "./config.js";
+import { PRODUCTS, STORE } from "./config.js";
 import { applyLang, getLang, onLangChange, t, INGREDIENTS } from "./i18n.js";
 import * as cart from "./cart.js";
 
@@ -20,6 +20,7 @@ onLangChange(() => {
   $("#price").textContent = cart.money(PRODUCT.price);
   $("#lidBtn span").textContent = t(lidOpen ? "viewer.lidClose" : "viewer.lid");
   renderTimer();
+  $("#waChat").href = `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(t("chat.msg"))}`;
 });
 
 /* ---------------- 360 viewer ---------------- */

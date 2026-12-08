@@ -11,8 +11,8 @@ Product website for the Herbal Tea 220 g jar. It's a static site with no build s
 - **English / Arabic** (full RTL), gallery with lightbox, FAQ, mobile-friendly layout.
 
 ## Before going live: edit `js/config.js` and `js/i18n.js`
-1. `whatsappNumber`: your number in international format (digits only).
-2. `price`: currently a **placeholder of $18**.
+1. `whatsappNumber`: +961 81 524 654 (digits only in config).
+2. `price`: $25.
 3. `INGREDIENTS` in `js/i18n.js`: **check this list against the real jar label.**
 
 ## Run locally

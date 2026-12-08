@@ -4,7 +4,7 @@
 export const STORE = {
   // Your WhatsApp number in international format, digits only (e.g. "9613123456").
   // Leave empty and the order opens WhatsApp so the customer can pick a contact.
-  whatsappNumber: "",
+  whatsappNumber: "96181524654",
   currency: "USD",
   currencySymbol: "$",
 };
@@ -14,7 +14,7 @@ export const PRODUCTS = {
     id: "herbal-tea-220",
     name: { en: "Herbal Tea — Never Gain Weight", ar: "هيربال تي — Never Gain Weight" },
     size: "220 g",
-    price: 18, // ← placeholder price, set your real price here
+    price: 25,
     image: "assets/img/jar-gift.jpg",
   },
 };

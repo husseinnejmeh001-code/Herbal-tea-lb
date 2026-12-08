@@ -104,6 +104,9 @@ export const STRINGS = {
     "wa.total": "Total",
     "wa.gift": "Gift wrapping please 🎁",
     "wa.thanks": "Thank you!",
+    "chat.label": "Chat with us",
+    "chat.aria": "Chat with us on WhatsApp",
+    "chat.msg": "Hello! I have a question about Herbal Tea 🍵",
   },
 
   ar: {
@@ -210,6 +213,9 @@ export const STRINGS = {
     "wa.total": "المجموع",
     "wa.gift": "بدي تغليف هدية 🎁",
     "wa.thanks": "شكراً!",
+    "chat.label": "احكينا",
+    "chat.aria": "احكينا على واتساب",
+    "chat.msg": "مرحبا! عندي سؤال عن هيربال تي 🍵",
   },
 };
 

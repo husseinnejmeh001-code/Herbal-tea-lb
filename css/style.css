@@ -298,6 +298,24 @@ html[dir="rtl"] .cart-panel { transform: translateX(-100%); }
 .cart-sum strong { color: var(--rasp); }
 .cart-panel footer p { margin: 0; }
 
+/* ---------- WhatsApp chat button ---------- */
+.wa-float {
+  position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 55;
+  display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 22px 0 16px;
+  background: var(--wa); color: #fff; border-radius: 99px; text-decoration: none; font-weight: 600;
+  box-shadow: 0 14px 30px -10px rgba(31,168,85,.7); transition: transform .2s, background .2s;
+}
+.wa-float:hover { background: #178a45; transform: translateY(-3px); }
+.wa-float::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  box-shadow: 0 0 0 0 rgba(31,168,85,.55); animation: waPing 2.6s infinite;
+}
+@keyframes waPing { 70% { box-shadow: 0 0 0 16px rgba(31,168,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,168,85,0); } }
+@media (max-width: 600px) { .wa-float { width: 60px; padding: 0; justify-content: center; } .wa-label { display: none; } }
+.wa-footer { display: inline-block; color: #fff; background: var(--wa); text-decoration: none; font-weight: 600; border-radius: 99px; padding: 10px 20px; margin-bottom: 1.2rem; }
+.wa-footer:hover { background: #178a45; }
+.toast { bottom: 96px !important; }
+
 /* ---------- toast & fly ---------- */
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px); z-index: 70;

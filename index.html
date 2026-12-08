@@ -12,7 +12,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍵</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/Amiri-Regular-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="modulepreload" href="vendor/three/three.module.min.js">
   <script type="importmap">
@@ -81,7 +82,8 @@
 
         <div class="price-row">
           <span id="price" class="price">$25.00</span>
-          <span class="muted" data-i18n="hero.perJar">per 220 g jar</span>
+          <span id="unitPrice" class="muted">per 220 g jar</span>
+          <span id="deliveryNote" class="delivery-note">+ $5.00 delivery</span>
           <span class="tag" data-i18n="hero.cups">≈ 100 cups per jar</span>
         </div>
 
@@ -242,7 +244,9 @@
       </header>
       <ul id="cartItems" class="cart-items"></ul>
       <footer>
-        <div class="cart-sum"><span data-i18n="cart.subtotal">Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+        <div class="cart-row"><span data-i18n="cart.subtotal">Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="cart-row"><span data-i18n="cart.delivery">Delivery</span><span id="cartDelivery">$0.00</span></div>
+        <div class="cart-sum"><span data-i18n="cart.total">Total</span><strong id="cartTotal">$0.00</strong></div>
         <p class="muted small" data-i18n="cart.note"></p>
         <button id="checkout" class="btn whatsapp block" type="button" data-i18n="cart.checkout">Checkout on WhatsApp</button>
         <button id="cartContinue" class="btn ghost block" type="button" data-i18n="cart.continue">Keep browsing</button>

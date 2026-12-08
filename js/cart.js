@@ -33,13 +33,14 @@ export function setQty(index, qty) {
   save();
 }
 export const count = () => lines.reduce((s, l) => s + l.qty, 0);
-export const total = () => lines.reduce((s, l) => s + l.qty * PRODUCTS[l.id].price, 0);
+export const subtotal = (ls = lines) => ls.reduce((s, l) => s + l.qty * PRODUCTS[l.id].price, 0);
+export const delivery = (ls = lines) => (ls.length ? STORE.deliveryFee : 0);
+export const total = (ls = lines) => subtotal(ls) + delivery(ls);
 export const getLines = () => lines;
 
 export function whatsappUrl(overrideLines) {
   const ls = overrideLines || lines;
   const lang = getLang();
-  const sum = ls.reduce((s, l) => s + l.qty * PRODUCTS[l.id].price, 0);
   const body = [
     t("wa.hello"),
     ...ls.map((l) => {
@@ -47,7 +48,9 @@ export function whatsappUrl(overrideLines) {
       return `• ${l.qty} × ${p.name[lang]} (${p.size})${l.gift ? " — " + t("wa.gift") : ""} = ${money(l.qty * p.price)}`;
     }),
     "",
-    `${t("wa.total")}: ${money(sum)}`,
+    `${t("wa.subtotal")}: ${money(subtotal(ls))}`,
+    `${t("wa.delivery")}: ${money(delivery(ls))}`,
+    `${t("wa.total")}: ${money(total(ls))}`,
     t("wa.thanks"),
   ].join("\n");
   const num = (STORE.whatsappNumber || "").replace(/\D/g, "");

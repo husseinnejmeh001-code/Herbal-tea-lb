@@ -7,6 +7,7 @@ export const STORE = {
   whatsappNumber: "96181524654",
   currency: "USD",
   currencySymbol: "$",
+  deliveryFee: 5, // flat delivery charge added once per order
 };
 
 export const PRODUCTS = {

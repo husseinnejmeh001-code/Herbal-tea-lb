@@ -17,7 +17,7 @@ function renderIngredients() {
 onLangChange(() => {
   renderIngredients();
   renderCart(cart.getLines());
-  $("#price").textContent = cart.money(PRODUCT.price);
+  renderPrice();
   $("#lidBtn span").textContent = t(lidOpen ? "viewer.lidClose" : "viewer.lid");
   renderTimer();
   $("#waChat").href = `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(t("chat.msg"))}`;
@@ -84,7 +84,14 @@ $("#resetBtn").addEventListener("click", () => {
 /* ---------------- buy box ---------------- */
 let qty = 1;
 const qtyOut = $("#qty");
-const setQty = (n) => { qty = Math.max(1, Math.min(99, n)); qtyOut.value = qty; };
+const setQty = (n) => { qty = Math.max(1, Math.min(99, n)); qtyOut.value = qty; renderPrice(true); };
+function renderPrice(bump) {
+  const el = $("#price");
+  el.textContent = cart.money(PRODUCT.price * qty);
+  $("#unitPrice").textContent = qty > 1 ? `${qty} × ${cart.money(PRODUCT.price)}` : t("hero.perJar");
+  $("#deliveryNote").textContent = `+ ${cart.money(STORE.deliveryFee)} ${t("hero.delivery")}`;
+  if (bump) el.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 260 });
+}
 $("#qtyMinus").addEventListener("click", () => setQty(qty - 1));
 $("#qtyPlus").addEventListener("click", () => setQty(qty + 1));
 qtyOut.addEventListener("change", () => setQty(parseInt(qtyOut.value, 10) || 1));
@@ -175,6 +182,8 @@ function renderCart(lines) {
       </li>`;
     }).join("");
   }
+  $("#cartSubtotal").textContent = cart.money(cart.subtotal());
+  $("#cartDelivery").textContent = cart.money(cart.delivery());
   $("#cartTotal").textContent = cart.money(cart.total());
   $("#checkout").toggleAttribute("disabled", !lines.length);
 }

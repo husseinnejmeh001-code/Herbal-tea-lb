@@ -6,8 +6,16 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PRODUCT = PRODUCTS["herbal-tea-220"];
 
-/* ---------------- language ---------------- */
-$("#langBtn").addEventListener("click", () => applyLang(getLang() === "en" ? "ar" : "en"));
+/* ---------------- no page zoom ---------------- */
+// Block pinch-zoom (iOS Safari ignores user-scalable=no) and Ctrl/⌘ zoom.
+// Double-tap zoom is turned off in CSS with touch-action.
+["gesturestart", "gesturechange", "gestureend"].forEach((ev) =>
+  document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
+document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && ["+", "=", "-", "_", "0"].includes(e.key)) e.preventDefault();
+});
 
 function renderIngredients() {
   $("#ingredients").innerHTML = INGREDIENTS.map(
@@ -73,8 +81,6 @@ viewerEl.addEventListener("dblclick", () => {
   $("#lidBtn").setAttribute("aria-pressed", lidOpen);
   $("#lidBtn span").textContent = t(lidOpen ? "viewer.lidClose" : "viewer.lid");
 });
-$("#zoomIn").addEventListener("click", () => viewer?.zoom(-1.2));
-$("#zoomOut").addEventListener("click", () => viewer?.zoom(1.2));
 $("#resetBtn").addEventListener("click", () => {
   viewer?.reset(); lidOpen = false;
   $("#lidBtn").setAttribute("aria-pressed", false);
@@ -118,7 +124,7 @@ function flyToCart(from) {
   const start = from.getBoundingClientRect();
   const dot = document.createElement("div");
   dot.className = "fly-dot";
-  dot.innerHTML = `<img src="assets/textures/logo.png" alt="">`;
+  dot.innerHTML = `<img src="assets/brand/icon-512.png" alt="">`;
   document.body.appendChild(dot);
   const sx = start.left + start.width / 2, sy = start.top + start.height / 2;
   const ex = target.left + target.width / 2, ey = target.top + target.height / 2;

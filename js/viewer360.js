@@ -53,7 +53,7 @@ function drawLabel(logo, maxAniso) {
   const panel = (cx, title, lines) => [cx, cx - W, cx + W].forEach((x) => panelAt(x, title, lines));
   const panelAt = (cx, title, lines) => {
     g.textAlign = "center";
-    g.fillStyle = "#d6145f";
+    g.fillStyle = "#c61557";
     g.font = "700 58px Poppins, Arial, sans-serif";
     g.fillText(title, cx, H * 0.24);
     g.fillRect(cx - 80, H * 0.275, 160, 7);
@@ -75,7 +75,7 @@ function drawLabel(logo, maxAniso) {
   ]);
 
   // tiny script mark on the back seam area
-  g.fillStyle = "rgba(214,20,95,.75)";
+  g.fillStyle = "rgba(198,21,87,.75)";
   g.font = "italic 600 54px 'Caveat', 'Brush Script MT', cursive";
   g.textAlign = "center";
   g.font = "700 72px 'Caveat', 'Brush Script MT', cursive";
@@ -252,7 +252,6 @@ export async function createViewer(container, { onAngle, hotspots = [] } = {}) {
   let rotY = -0.35, rotX = 0.12, velY = 0, velX = 0;
   let autoRotate = true, lastInteract = -1e9, lidOpen = false, lidT = 0;
   const pointers = new Map();
-  let pinchStart = 0, pinchDist0 = 0;
   const el = renderer.domElement;
 
   el.addEventListener("pointerdown", (e) => {
@@ -260,11 +259,6 @@ export async function createViewer(container, { onAngle, hotspots = [] } = {}) {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     container.classList.add("grabbing", "touched");
     lastInteract = performance.now();
-    if (pointers.size === 2) {
-      const [a, b] = [...pointers.values()];
-      pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
-      pinchDist0 = targetDistance;
-    }
   });
   el.addEventListener("pointermove", (e) => {
     const p = pointers.get(e.pointerId);
@@ -272,12 +266,7 @@ export async function createViewer(container, { onAngle, hotspots = [] } = {}) {
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
     lastInteract = performance.now();
-    if (pointers.size === 2) {
-      const [a, b] = [...pointers.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinchStart) targetDistance = THREE.MathUtils.clamp(pinchDist0 * (pinchStart / d), 6.5, 14);
-      return;
-    }
+    if (pointers.size > 1) return; // no pinch-zoom: one finger spins the jar
     velY = dx * 0.0085;
     velX = dy * 0.004;
     rotY += velY;
@@ -286,15 +275,9 @@ export async function createViewer(container, { onAngle, hotspots = [] } = {}) {
   const release = (e) => {
     pointers.delete(e.pointerId);
     if (!pointers.size) container.classList.remove("grabbing");
-    pinchStart = 0;
   };
   el.addEventListener("pointerup", release);
   el.addEventListener("pointercancel", release);
-  el.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    targetDistance = THREE.MathUtils.clamp(targetDistance + e.deltaY * 0.006, 6.5, 14);
-    lastInteract = performance.now();
-  }, { passive: false });
   el.addEventListener("dblclick", () => api.toggleLid());
 
   /* ---------- hotspots ---------- */
@@ -392,7 +375,6 @@ export async function createViewer(container, { onAngle, hotspots = [] } = {}) {
     setAutoRotate(on) { autoRotate = on; if (on) lastInteract = -1e9; },
     get autoRotate() { return autoRotate; },
     toggleLid() { lidOpen = !lidOpen; lastInteract = performance.now(); return lidOpen; },
-    zoom(step) { targetDistance = THREE.MathUtils.clamp(targetDistance + step, 6.5, 14); },
     reset() { targetDistance = 10.5; rotX = 0.12; rotY = -0.35; velY = 0; lidOpen = false; },
   };
   return api;

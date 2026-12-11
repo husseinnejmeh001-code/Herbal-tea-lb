@@ -13,8 +13,8 @@ export const STORE = {
 export const PRODUCTS = {
   "herbal-tea-220": {
     id: "herbal-tea-220",
-    name: { en: "Herbal Tea — Never Gain Weight", ar: "هيربال تي — Never Gain Weight" },
-    size: "220 g",
+    name: { ar: "هيربال تي — Never Gain Weight" },
+    size: "٢٢٠ غ",
     price: 25,
     image: "assets/img/jar-gift.jpg",
   },

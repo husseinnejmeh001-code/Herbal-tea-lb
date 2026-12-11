@@ -1,125 +1,10 @@
-// English / Arabic copy. Any element with data-i18n="key" gets its text from here.
+// Arabic copy (the site is Arabic-only). Any element with data-i18n="key" gets its text from here.
 export const STRINGS = {
-  en: {
-    "nav.product": "The Jar",
-    "nav.story": "Description",
-    "nav.ritual": "Brew Ritual",
-    "nav.faq": "FAQ",
-    "lang.switch": "عربي",
-
-    "hero.eyebrow": "Loose-leaf herbal blend · 220 g",
-    "hero.title": "A jar full of light,",
-    "hero.titleScript": "one cup at a time.",
-    "hero.lead": "Hand-picked herbs and flowers, sealed in a clear jar so you can see exactly what you brew. Spin it, open it, then make it part of your daily ritual.",
-    "hero.perJar": "per 220 g jar",
-    "hero.cups": "≈ 100 cups per jar",
-    "hero.delivery": "delivery per order",
-    "hero.qty": "Quantity",
-    "hero.gift": "Gift-wrap it — add a ribbon & a note",
-    "hero.add": "Add to cart",
-    "hero.added": "Added ✓",
-    "hero.buyNow": "Order on WhatsApp",
-    "hero.trust1": "Whole visible herbs",
-    "hero.trust2": "Airtight screw lid",
-    "hero.trust3": "Order in 1 minute",
-
-    "viewer.hint": "Drag to spin 360° · scroll or pinch to zoom · double-tap to open",
-    "viewer.auto": "Auto-spin",
-    "viewer.lid": "Open lid",
-    "viewer.lidClose": "Close lid",
-    "viewer.reset": "Reset view",
-    "viewer.angle": "Rotate the jar",
-    "hs.lid": "Airtight screw lid keeps the herbs fresh",
-    "hs.herbs": "Whole leaves & petals — nothing hidden",
-    "hs.weight": "220 g — about 100 cups",
-    "hs.brew": "Brewing guide printed on the back",
-
-    "story.eyebrow": "The product",
-    "story.title": "Meet Herbal Tea",
-    "tab.desc": "Description",
-    "tab.inside": "What’s inside",
-    "tab.brew": "How to brew",
-    "tab.know": "Good to know",
-    "desc.p1": "Herbal Tea is a fragrant, loose-leaf blend made for the moments when you want something warm, light and comforting — after a meal, mid-afternoon, or as the last cup of the evening.",
-    "desc.p2": "Every jar holds 220 g of real, visible botanicals: no dust, no tea-bag paper, just leaves and petals that open up in hot water and turn into a golden-rosy cup with a clean, gently floral taste.",
-    "desc.p3": "It’s the cup you reach for instead of something sugary — a small daily habit that fits beautifully into a balanced lifestyle.",
-    "desc.f1t": "Light & refreshing",
-    "desc.f1": "A clean, floral-herbal flavour with no added sugar.",
-    "desc.f2t": "Hot or iced",
-    "desc.f2": "Steep hot, or chill it over ice with a slice of lemon.",
-    "desc.f3t": "Made to gift",
-    "desc.f3": "A beautiful jar that looks lovely on any kitchen shelf.",
-    "inside.lead": "A blend of herbs and flowers you can actually see through the jar:",
-    "inside.note": "Always check the jar label for the complete ingredient list.",
-    "brew.s1t": "Scoop",
-    "brew.s1": "1 teaspoon (≈ 2 g) per cup.",
-    "brew.s2t": "Pour",
-    "brew.s2": "Water just off the boil (90–95 °C).",
-    "brew.s3t": "Steep",
-    "brew.s3": "5–7 minutes, covered, then strain.",
-    "brew.s4t": "Sip",
-    "brew.s4": "Plain, with honey, or poured over ice.",
-    "know.l1": "Herbal Tea is a food product, not a medicine.",
-    "know.l2": "Not recommended during pregnancy or breastfeeding.",
-    "know.l3": "If you take medication or have a medical condition, ask your doctor first.",
-    "know.l4": "Best enjoyed alongside a balanced diet and an active lifestyle.",
-    "know.l5": "Store sealed, in a cool and dry place, away from sunlight.",
-
-    "ritual.eyebrow": "Your daily ritual",
-    "ritual.title": "Pour. Steep. Sip.",
-    "ritual.lead": "The perfect cup takes a few minutes. Start the steep timer and we’ll tell you when it’s ready.",
-    "timer.start": "Start steeping",
-    "timer.pause": "Pause",
-    "timer.reset": "Reset",
-    "timer.done": "Your tea is ready ☕",
-    "timer.min": "min",
-
-    "gallery.eyebrow": "Moments",
-    "gallery.title": "Made to be shared",
-
-    "faq.title": "Questions, answered",
-    "faq.q1": "How many cups are in one jar?",
-    "faq.a1": "At about 2 g per cup, one 220 g jar makes roughly 100 cups.",
-    "faq.q2": "Can I drink it cold?",
-    "faq.a2": "Yes — brew it a little stronger, let it cool, and pour it over ice. Keep it in the fridge for up to 24 hours.",
-    "faq.q3": "How do I order?",
-    "faq.a3": "Add the jar to your cart and tap “Order on WhatsApp”. Your order is sent as a message and we confirm delivery and payment with you directly.",
-    "faq.q4": "Is it safe for everyone?",
-    "faq.a4": "It is not recommended during pregnancy or breastfeeding. If you’re on medication or have a medical condition, check with your doctor before drinking herbal teas.",
-
-    "cart.title": "Your cart",
-    "cart.empty": "Your cart is empty — the jar is waiting for you.",
-    "cart.subtotal": "Subtotal",
-    "cart.delivery": "Delivery",
-    "cart.total": "Total",
-    "cart.note": "A flat $5 delivery fee is added once per order. We confirm the delivery details with you on WhatsApp.",
-    "cart.checkout": "Checkout on WhatsApp",
-    "cart.remove": "Remove",
-    "cart.giftOn": "🎁 Gift-wrapped",
-    "cart.continue": "Keep browsing",
-    "toast.added": "Added to your cart",
-
-    "footer.tag": "Never gain weight — gain a ritual.",
-    "footer.disclaimer": "Herbal Tea is a herbal food product and is not intended to diagnose, treat, cure or prevent any disease. Individual results depend on diet and lifestyle. Not recommended during pregnancy or breastfeeding.",
-    "footer.rights": "All rights reserved.",
-
-    "wa.hello": "Hello! I'd like to order:",
-    "wa.subtotal": "Subtotal",
-    "wa.delivery": "Delivery",
-    "wa.total": "Total",
-    "wa.gift": "Gift wrapping please 🎁",
-    "wa.thanks": "Thank you!",
-    "chat.label": "Chat with us",
-    "chat.aria": "Chat with us on WhatsApp",
-    "chat.msg": "Hello! I have a question about Herbal Tea 🍵",
-  },
-
   ar: {
     "nav.product": "المنتج",
     "nav.story": "الوصف",
     "nav.ritual": "طريقة التحضير",
     "nav.faq": "أسئلة",
-    "lang.switch": "English",
 
     "hero.eyebrow": "خلطة أعشاب طبيعية · ٢٢٠ غرام",
     "hero.title": "مرطبان مليان خفّة،",
@@ -137,7 +22,7 @@ export const STRINGS = {
     "hero.trust2": "غطاء محكم",
     "hero.trust3": "اطلب بدقيقة",
 
-    "viewer.hint": "اسحب للتدوير ٣٦٠° · كبّر بالعجلة أو بإصبعين · نقرتين لفتح الغطاء",
+    "viewer.hint": "اسحب للتدوير ٣٦٠° · نقرتين لفتح الغطاء",
     "viewer.auto": "دوران تلقائي",
     "viewer.lid": "افتح الغطاء",
     "viewer.lidClose": "سكّر الغطاء",
@@ -231,25 +116,23 @@ export const STRINGS = {
 
 // Botanicals shown in "What's inside" — CONFIRM against the real jar label.
 export const INGREDIENTS = [
-  { icon: "🌺", en: "Hibiscus petals", ar: "بتلات الكركديه" },
-  { icon: "🌼", en: "Chamomile flowers", ar: "زهور البابونج" },
-  { icon: "🍃", en: "Green tea leaves", ar: "أوراق الشاي الأخضر" },
-  { icon: "🌿", en: "Mixed dried herbs", ar: "أعشاب مجففة مشكّلة" },
+  { icon: "🌺", ar: "بتلات الكركديه" },
+  { icon: "🌼", ar: "زهور البابونج" },
+  { icon: "🍃", ar: "أوراق الشاي الأخضر" },
+  { icon: "🌿", ar: "أعشاب مجففة مشكّلة" },
 ];
 
-let lang = localStorage.getItem("ht-lang") || ((navigator.language || "").startsWith("ar") ? "ar" : "en");
+const lang = "ar";
 
 export const getLang = () => lang;
-export const t = (key) => STRINGS[lang][key] ?? STRINGS.en[key] ?? key;
+export const t = (key) => STRINGS.ar[key] ?? key;
 
 const listeners = new Set();
 export const onLangChange = (fn) => listeners.add(fn);
 
-export function applyLang(next = lang) {
-  lang = next;
-  localStorage.setItem("ht-lang", lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+export function applyLang() {
+  document.documentElement.lang = "ar";
+  document.documentElement.dir = "rtl";
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   listeners.forEach((fn) => fn(lang));
